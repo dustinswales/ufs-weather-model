@@ -7,8 +7,7 @@ cp @[INPUTDATA_ROOT]/MPAS/INPUT/tracers/constituents_regional.xml constituents.x
 cp @[INPUTDATA_ROOT]/MPAS/INPUT/LANDUSE.TBL .
 cp @[INPUTDATA_ROOT]/MPAS/INPUT/GENPARM.TBL .
 
-# mpasout (da_state) fields: the set stock MPAS writes for hrrrv5. The test that writes the
-# file and the warm-start test that reads it must use the same list.
+# mpasout (da_state) fields: the same set standalone MPAS writes for hrrrv5.
 if [[ @[STREAM_LIST_MPASOUT] != none ]]; then
   cp ${PATHRT}/parm/mpas/@[STREAM_LIST_MPASOUT] .
 fi
