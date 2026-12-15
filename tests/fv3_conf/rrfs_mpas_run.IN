@@ -6,6 +6,17 @@ cp  @[INPUTDATA_ROOT]/MPAS/INPUT/@[MPAS_RESOLUTION]km/CONUS/* .
 cp @[INPUTDATA_ROOT]/MPAS/INPUT/tracers/constituents_regional.xml constituents.xml
 cp @[INPUTDATA_ROOT]/MPAS/INPUT/LANDUSE.TBL .
 cp @[INPUTDATA_ROOT]/MPAS/INPUT/GENPARM.TBL .
+
+# mpasout (da_state) fields: the set stock MPAS writes for hrrrv5. The test that writes the
+# file and the warm-start test that reads it must use the same list.
+if [[ @[STREAM_LIST_MPASOUT] != none ]]; then
+  cp ${PATHRT}/parm/mpas/@[STREAM_LIST_MPASOUT] .
+fi
+
+# Warm start (cycling): the mpasout file written by the test this one depends on (DEP_RUN)
+if [[ @[WARM_START] = .true. ]]; then
+  cp ../${DEP_RUN}${RT_SUFFIX}/@[WARM_START_SOURCE] ./@[WARM_START_FILENAME]
+fi
 cp @[INPUTDATA_ROOT]/MPAS/INPUT/@[MPAS_RESOLUTION]km/Global/mpas.gsl.gsl.global.120km.gfs* .
 cp @[INPUTDATA_ROOT]/MPAS/INPUT/@[MPAS_RESOLUTION]km/Global/global.120km.graph.info.part.12 .
 

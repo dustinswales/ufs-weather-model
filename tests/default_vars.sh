@@ -662,6 +662,13 @@ export_mpas() {
   DOMAINS_STACK_SIZE=3000000
 
   ORO_FILENAME="none"
+
+  # mpasout (da_state) output and warm start (cycling) from an mpasout file
+  MPASOUT_FH=" "
+  STREAM_LIST_MPASOUT=none
+  WARM_START=.false.
+  WARM_START_FILENAME=mpasout.nc
+  WARM_START_SOURCE=none
 }
 export_mpas_rrfs() {
   # RRFS agnostic MPAS settings
@@ -671,6 +678,12 @@ export_mpas_rrfs() {
   FV3_RUN=rrfs_mpas_run.IN
   INPUT_NML=control_rrfs_mpas.nml.IN
   CCPP_SUITE=MPAS_RRFSv2_alpha
+
+  # Forecast start time (the RRFS MPAS input data are for 2023-03-10_15)
+  MPAS_SYEAR=2023
+  MPAS_SMONTH=03
+  MPAS_SDAY=10
+  MPAS_SHOUR=15
 
   # Same as HRRR/RAP defaults below
   GWD_OPT=3

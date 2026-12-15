@@ -27,13 +27,16 @@ LIST_FILES="history.2023-03-10_18.00.00.nc   \
             restart.2023-03-10_21.00.00.nc   \
             restart.2023-03-11_03.00.00.nc   \
             restart.2023-03-11_09.00.00.nc   \
-            restart.2023-03-11_15.00.00.nc"
+            restart.2023-03-11_15.00.00.nc   \
+            mpasout.2023-03-10_21.00.00.nc"
 
 export_mpas_rrfs
 
 FHMAX=24
 OUTPUT_FH="3 -1"
 RESTART_FH="6 -1"
+# mpasout for control_rrfs_warmstart_mpas (warm start from 2023-03-10_21)
+MPASOUT_FH="6"
 
 IMP_PHYSICS=88
 ATM_compute_tasks=4
@@ -47,6 +50,7 @@ GRID_FILENAME=conus.120km.graph.info.part.
 STREAM_LIST_HISTORY=stream_list.atmosphere.output
 STREAM_LIST_RESTART=stream_list.atmosphere.restart
 STREAM_LIST_DIAG=stream_list.atmosphere.diag_phys
+STREAM_LIST_MPASOUT=stream_list.atmosphere.da_state
 PHYS_DIAG=.true.
 REGIONAL=.true.
 MPAS_APPLY_LBCS=.true.
