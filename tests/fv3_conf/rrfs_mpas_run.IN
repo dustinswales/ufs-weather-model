@@ -16,6 +16,14 @@ fi
 if [[ @[WARM_START] = .true. ]]; then
   cp ../${DEP_RUN}${RT_SUFFIX}/@[WARM_START_SOURCE] ./@[WARM_START_FILENAME]
 fi
+
+# Restart: the dynamics and physics restart files written by the test this one depends on
+# (DEP_RUN) at the restart time (start + FHROT)
+if [[ @[RESTART_RUN] = .true. ]]; then
+  RESTART_STAMP=$(date -u +"%Y-%m-%d_%H.%M.%S" -d "@[MPAS_SYEAR]@[MPAS_SMONTH]@[MPAS_SDAY] @[MPAS_SHOUR] @[FHROT] hours")
+  cp ../${DEP_RUN}${RT_SUFFIX}/restart.${RESTART_STAMP}.nc      ./@[RESTART_FILENAME]
+  cp ../${DEP_RUN}${RT_SUFFIX}/restart_phys.${RESTART_STAMP}.nc ./@[RESTART_PHYS_FILENAME]
+fi
 cp @[INPUTDATA_ROOT]/MPAS/INPUT/@[MPAS_RESOLUTION]km/Global/mpas.gsl.gsl.global.120km.gfs* .
 cp @[INPUTDATA_ROOT]/MPAS/INPUT/@[MPAS_RESOLUTION]km/Global/global.120km.graph.info.part.12 .
 

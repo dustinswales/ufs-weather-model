@@ -669,6 +669,11 @@ export_mpas() {
   WARM_START=.false.
   WARM_START_FILENAME=mpasout.nc
   WARM_START_SOURCE=none
+
+  # Restart (continue a forecast from restart files): with FHROT = restart forecast hour
+  RESTART_RUN=.false.
+  RESTART_FILENAME=restart.nc
+  RESTART_PHYS_FILENAME=restart_phys.nc
 }
 export_mpas_rrfs() {
   # RRFS agnostic MPAS settings

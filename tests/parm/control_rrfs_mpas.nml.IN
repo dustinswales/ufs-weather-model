@@ -11,6 +11,9 @@
   stream_list_mpasout = '@[STREAM_LIST_MPASOUT]'
   warm_start          = @[WARM_START]
   warm_start_filename = '@[WARM_START_FILENAME]'
+  restart_run           = @[RESTART_RUN]
+  restart_filename      = '@[RESTART_FILENAME]'
+  restart_phys_filename = '@[RESTART_PHYS_FILENAME]'
   regional = @[REGIONAL]
   phys_diag = @[PHYS_DIAG]
 /

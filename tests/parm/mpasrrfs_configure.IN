@@ -4,6 +4,7 @@ start_day:               @[MPAS_SDAY]
 start_hour:              @[MPAS_SHOUR]
 start_minute:            0
 start_second:            0
+fhrot:                   @[FHROT]
 
 dt_atmos:                @[DT_ATMOS]
 nhours_fcst:             @[FHMAX]
