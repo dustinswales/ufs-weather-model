@@ -10,6 +10,9 @@ TEST_DESCR="UWM with MPAS dynamical core for RRFS: restart, reproduces control_r
 
 CNTL_DIR=control_rrfs_mpas
 
+# The run configuration in the global attributes differs from control_rrfs_mpas by design
+nccmp_exclude_attr="--globalex=config_do_restart,config_start_time,config_run_duration"
+
 LIST_FILES="history.2023-03-11_06.00.00.nc   \
             history.2023-03-11_09.00.00.nc   \
             history.2023-03-11_12.00.00.nc   \
